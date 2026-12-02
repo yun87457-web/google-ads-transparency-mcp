@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-adpulse-google-ads",
   "version": "1.0.0",
-  "description": "n8n community node & workflow bundle for AdPulse \u2014 Google Ads Transparency MCP Server",
+  "description": "n8n community node & workflow bundle for AdPulse — Google Ads Transparency MCP Server",
   "keywords": [
     "n8n-community-node-package",
     "n8n",
@@ -15,5 +15,22 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/yun87457-web/google-ads-transparency-mcp.git"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/AdPulseApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/AdPulse/AdPulse.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": ">=1.0.0"
   }
 }
