@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-adpulse-google-ads",
-  "version": "1.0.0",
-  "description": "n8n community node & workflow bundle for AdPulse — Google Ads Transparency MCP Server",
+  "version": "1.1.0",
+  "description": "n8n community node & workflow bundle for AdPulse v1.5 — Google Ads Transparency creatives, YouTube video meta, HTML5 clickTags & domain screening",
   "keywords": [
     "n8n-community-node-package",
     "n8n",

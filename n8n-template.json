@@ -253,6 +253,18 @@
               "value": "={{ $json.domain }}"
             },
             {
+              "name": "dateRangePreset",
+              "value": "LAST_7_DAYS"
+            },
+            {
+              "name": "includeAdText",
+              "value": "true"
+            },
+            {
+              "name": "includeVideoMeta",
+              "value": "true"
+            },
+            {
               "name": "maxResults",
               "value": "5"
             }
@@ -289,7 +301,7 @@
     {
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "const out = [];\nfor (const item of $input.all()) {\n  const d = item.json;\n  const list = Array.isArray(d.items) ? d.items : [];\n  const creativeCount = Number(d.count || list.length || 0);\n  const advertiser = list[0]?.advertiserName || 'Unknown';\n  const latestFormat = list[0]?.format || 'Unknown';\n  const lastShownDate = list[0]?.lastShownDate || '';\n  const formats = [...new Set(list.map(x => x.format).filter(Boolean))].join(', ') || 'None';\n  out.push({\n    json: {\n      advertiser,\n      creativeCount,\n      latestFormat,\n      formatsSummary: formats,\n      lastShownDate,\n      isHighVelocity: creativeCount >= 3,\n      checkedAt: new Date().toISOString()\n    }\n  });\n}\nreturn out;"
+        "jsCode": "const out = [];\nfor (const item of $input.all()) {\n  const d = item.json;\n  const list = Array.isArray(d.items) ? d.items : [];\n  const creativeCount = Number(d.count || list.length || 0);\n  const advertiser = list[0]?.advertiserName || 'Unknown';\n  const latestFormat = list[0]?.format || 'Unknown';\n  const lastShownAt = list[0]?.lastShownAt || list[0]?.lastShownDate || '';\n  const formats = [...new Set(list.map(x => x.format).filter(Boolean))].join(', ') || 'None';\n  const sampleHeadline = list.find(x => x.adHeadline)?.adHeadline || '';\n  const sampleDestinationUrl = list.find(x => x.destinationUrl)?.destinationUrl || '';\n  const sampleYouTubeTitle = list.flatMap(x => Array.isArray(x.youtubeVideos) ? x.youtubeVideos : []).find(v => v.status === 'ok' && v.title)?.title || '';\n  out.push({\n    json: {\n      advertiser,\n      creativeCount,\n      latestFormat,\n      formatsSummary: formats,\n      lastShownAt,\n      sampleHeadline,\n      sampleDestinationUrl,\n      sampleYouTubeTitle,\n      isHighVelocity: creativeCount >= 3,\n      checkedAt: new Date().toISOString()\n    }\n  });\n}\nreturn out;"
       },
       "id": "5ef7a4c9-85dd-5e29-9cce-00e8c7333d9b",
       "name": "Summarize Creatives & Velocity",
@@ -373,7 +385,7 @@
           "mode": "name",
           "value": "#marketing-intel"
         },
-        "text": "={{ ':mega: High-Velocity Google Ads — ' + $json.advertiser + ': ' + $json.creativeCount + ' creatives (formats: ' + $json.formatsSummary + ', last shown: ' + $json.lastShownDate + ')' }}"
+        "text": "={{ ':mega: High-Velocity Google Ads — ' + $json.advertiser + ': ' + $json.creativeCount + ' creatives (formats: ' + $json.formatsSummary + ', last shown: ' + $json.lastShownAt + ')' + ($json.sampleHeadline ? '\\n• Top headline: ' + $json.sampleHeadline : '') + ($json.sampleYouTubeTitle ? '\\n• YouTube ad: ' + $json.sampleYouTubeTitle : '') + ($json.sampleDestinationUrl ? '\\n• Landing URL: ' + $json.sampleDestinationUrl : '') }}"
       },
       "id": "04ebb9bb-5e05-51f9-902a-b7ead6808e0f",
       "name": "Send Priority Ad Alert to Slack",
@@ -395,7 +407,7 @@
         "aggregate": "aggregateAllItemData",
         "destinationFieldName": "advertisers",
         "include": "specifiedFields",
-        "fieldsToInclude": "advertiser,creativeCount,latestFormat,lastShownDate",
+        "fieldsToInclude": "advertiser,creativeCount,latestFormat,lastShownAt,sampleHeadline,sampleDestinationUrl",
         "options": {}
       },
       "id": "2241a153-63d2-5d53-a1ca-990cb41f97ef",
@@ -415,7 +427,7 @@
           "mode": "name",
           "value": "#marketing-intel"
         },
-        "text": "={{ 'Weekly Steady Google Ads Digest (' + ($json.advertisers || []).length + ' advertisers):\\n' + ($json.advertisers || []).map(a => '• ' + a.advertiser + ': ' + a.creativeCount + ' creatives (' + a.latestFormat + ', ' + a.lastShownDate + ')').join('\\n') }}"
+        "text": "={{ 'Weekly Steady Google Ads Digest (' + ($json.advertisers || []).length + ' advertisers):\\n' + ($json.advertisers || []).map(a => '• ' + a.advertiser + ': ' + a.creativeCount + ' creatives (' + a.latestFormat + ', ' + a.lastShownAt + ')' + (a.sampleDestinationUrl ? ' — ' + a.sampleDestinationUrl : '')).join('\\n') }}"
       },
       "id": "6602b948-9c51-5c7d-bb48-419cb7a1c741",
       "name": "Send Weekly Ad Digest to Slack",

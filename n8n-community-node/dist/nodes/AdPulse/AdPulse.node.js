@@ -131,7 +131,7 @@ class AdPulse {
                   "displayName": "Max Results",
                   "name": "maxResults",
                   "type": "number",
-                  "default": 5,
+                  "default": 10,
                   "description": "Maximum number of creatives to return",
                   "displayOptions": {
                         "show": {
@@ -144,6 +144,139 @@ class AdPulse {
                         "send": {
                               "type": "query",
                               "property": "maxResults"
+                        }
+                  }
+            },
+            {
+                  "displayName": "Region",
+                  "name": "searchRegion",
+                  "type": "string",
+                  "default": "ANYWHERE",
+                  "description": "ISO country code (US, DE, KR, GB), macro (EU, EEA, EEA+TR), or ANYWHERE",
+                  "displayOptions": {
+                        "show": {
+                              "operation": [
+                                    "search"
+                              ]
+                        }
+                  },
+                  "routing": {
+                        "send": {
+                              "type": "query",
+                              "property": "region"
+                        }
+                  }
+            },
+            {
+                  "displayName": "Creative Format",
+                  "name": "format",
+                  "type": "options",
+                  "options": [
+                        { "name": "All Formats", "value": "ALL" },
+                        { "name": "Text", "value": "TEXT" },
+                        { "name": "Image", "value": "IMAGE" },
+                        { "name": "Video", "value": "VIDEO" }
+                  ],
+                  "default": "ALL",
+                  "description": "Filter by Google Ads creative format",
+                  "displayOptions": {
+                        "show": {
+                              "operation": [
+                                    "search"
+                              ]
+                        }
+                  },
+                  "routing": {
+                        "send": {
+                              "type": "query",
+                              "property": "format"
+                        }
+                  }
+            },
+            {
+                  "displayName": "Date Range Preset",
+                  "name": "dateRangePreset",
+                  "type": "options",
+                  "options": [
+                        { "name": "Anytime", "value": "ANYTIME" },
+                        { "name": "Last 7 Days", "value": "LAST_7_DAYS" },
+                        { "name": "Last 14 Days", "value": "LAST_14_DAYS" },
+                        { "name": "Last 30 Days", "value": "LAST_30_DAYS" },
+                        { "name": "Last 90 Days", "value": "LAST_90_DAYS" }
+                  ],
+                  "default": "LAST_30_DAYS",
+                  "description": "Rolling recency window for creative searches",
+                  "displayOptions": {
+                        "show": {
+                              "operation": [
+                                    "search"
+                              ]
+                        }
+                  },
+                  "routing": {
+                        "send": {
+                              "type": "query",
+                              "property": "dateRangePreset"
+                        }
+                  }
+            },
+            {
+                  "displayName": "Include Ad Copy & Landing URLs",
+                  "name": "includeAdText",
+                  "type": "boolean",
+                  "default": true,
+                  "description": "Extract structured adHeadline, adDescription, HTML5 clickTag and unwrapped destinationUrl",
+                  "displayOptions": {
+                        "show": {
+                              "operation": [
+                                    "search"
+                              ]
+                        }
+                  },
+                  "routing": {
+                        "send": {
+                              "type": "query",
+                              "property": "includeAdText"
+                        }
+                  }
+            },
+            {
+                  "displayName": "Include YouTube Video Metadata",
+                  "name": "includeVideoMeta",
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Enrich YouTube video creatives with oEmbed title, channel author, and thumbnail URL",
+                  "displayOptions": {
+                        "show": {
+                              "operation": [
+                                    "search"
+                              ]
+                        }
+                  },
+                  "routing": {
+                        "send": {
+                              "type": "query",
+                              "property": "includeVideoMeta"
+                        }
+                  }
+            },
+            {
+                  "displayName": "Include EU DSA Reach & Details",
+                  "name": "includeDetails",
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Fetch A/B variations, EU DSA impression bounds, audience targeting, and fundedBy payer",
+                  "displayOptions": {
+                        "show": {
+                              "operation": [
+                                    "search"
+                              ]
+                        }
+                  },
+                  "routing": {
+                        "send": {
+                              "type": "query",
+                              "property": "includeDetails"
                         }
                   }
             }

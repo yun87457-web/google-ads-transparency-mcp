@@ -11,11 +11,11 @@ Query active Google Search, YouTube, and Display ad creatives, formats, advertis
 ### Official BigQuery Dataset vs. Live Transparency Center RPC
 Google publishes an official public BigQuery dataset (`bigquery-public-data.google_ads_transparency_center`), which is a great free option for bulk historical SQL analysis — **but its commercial ad coverage is limited to the EEA (30 countries) and Türkiye** (plus political ads):
 
-| Capability | Official Google BigQuery Dataset | This Live RPC Engine (`v1.4.2`) |
+| Capability | Official Google BigQuery Dataset | This Live RPC Engine (`v1.5.5`) |
 |---|---|---|
 | **US, UK, CA, AU, JP, KR & `220+` Global Commercial Ads** | ❌ Not included (EEA + Türkiye only) | ✅ **Full worldwide coverage (`US`, `GB`, `CA`, `JP`, `KR`, `ANYWHERE`)** |
 | **EEA (30) + Türkiye (`TR`) Regulatory Disclosure Scope** | ✅ Official bulk historical SQL | ✅ **Real-time via `region: "EEA+TR"`, `"EU"`, `"EEA"`, or `"Türkiye"`** |
-| **Same-Day Launches & Structured Search Copy / Landing URLs** | ❌ Snapshot lag, unparsed preview JS | ✅ **Real-time (`<300ms`) + `adHeadline`/`adDescription`/`destinationUrl`** |
+| **Same-Day Launches, YouTube Video Meta & HTML5 `clickTag` URLs** | ❌ Snapshot lag, unparsed preview JS/HTML5 | ✅ **Real-time (`<300ms`) + `adHeadline`/`destinationUrl`/`youtubeVideos` + KVS thumbnails** |
 | **Bulk Multi-TB Historical SQL (EEA + Türkiye)** | ✅ Use BigQuery directly! | ⚠️ Built for targeted domain/competitor & AI agent MCP workflows |
 
 ### Explicit Recency Windows, Shared-Host Guard & Field Semantics (`v1.4.3`)
@@ -84,6 +84,8 @@ Import the ready-to-run workflow (**Weekly Competitor Google Ads & EU DSA Creati
 - [Google Ads Competitor Creative & Ad Copy Tracker](https://apify.com/spiky_closet/google-ads-transparency-scraper/examples/google-ads-competitor-creative-tracker)
 - [EU DSA Google Ads Reach, Targeting & Payer Extractor](https://apify.com/spiky_closet/google-ads-transparency-scraper/examples/eu-dsa-google-ads-reach-extractor)
 - [B2B Domain Google Ads Spend Signal Checker (Bulk)](https://apify.com/spiky_closet/google-ads-transparency-scraper/examples/b2b-domain-google-ads-spend-checker)
+- [YouTube & Google Video Ads Creative Scraper](https://apify.com/spiky_closet/google-ads-transparency-scraper/examples/youtube-google-video-ads-scraper)
+- [Google Ads Political Spend & Funded-By Payer Scraper](https://apify.com/spiky_closet/google-ads-transparency-scraper/examples/google-ads-political-spend-scraper)
 ## Live Interactive Top-100 Benchmark (Nov 2026)
 
 Explore our live **30-day (`LAST_30_DAYS (2026-10-27..2026-11-25)`)** open dataset of **100 major SaaS, AI & DTC brands** screened via Google Ads Transparency Center (`8.08s` total batch runtime, `0` errors):

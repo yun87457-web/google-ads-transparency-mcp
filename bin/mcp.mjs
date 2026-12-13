@@ -12,7 +12,7 @@
 import readline from "node:readline";
 
 const SERVER_NAME = "adpulse-google-ads-transparency-mcp";
-const SERVER_VERSION = "1.1.2";
+const SERVER_VERSION = "1.5.5";
 const APIFY_MCP_URL = process.env.MCP_ENDPOINT_OVERRIDE || "https://spiky-closet--google-ads-transparency-scraper.apify.actor/mcp";
 const APIFY_URL = "https://apify.com/spiky_closet/google-ads-transparency-scraper";
 const RAPIDAPI_URL = "https://rapidapi.com/HYunLe/api/google-ads-transparency-creative-spy";
@@ -20,7 +20,14 @@ const RAPIDAPI_HOST = "google-ads-transparency-creative-spy.p.rapidapi.com";
 const REST_BASE_URL = process.env.REST_BASE_OVERRIDE || `https://${RAPIDAPI_HOST}`;
 const TOOLS = [
   {
-    "description": "Search active and historical ads from the Google Ads Transparency Center in real time (<300ms). Accepts a domain ('shopify.com', 'm\u00fcller.de'), brand name ('Shopify', '\uc0bc\uc131\uc804\uc790'), advertiser ID ('AR...'), or pasted Google Ads Transparency URL. Supports server-side filtering by country/EU macro, creative format, Google platform (YOUTUBE, SEARCH, SHOPPING, MAPS, PLAY), ad-copy keyword, sort order, political archive, and date window. Returns ISO-8601 UTC dates, exact format, verified legal entity name + rebrand history, ad account/adGroup clustering IDs, optional structured ad copy (adHeadline, adDescription, destinationUrl), and EU DSA reach, targeting, fundedBy end-payer, AI synthetic-media disclosure, and Google Ad Grants status.",
+    "annotations": {
+      "title": "Search Google Ads Transparency Creatives",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "description": "Search active and historical ads from the Google Ads Transparency Center in real time (<300ms). Accepts a domain ('shopify.com', 'm\u00fcller.de'), brand name ('Shopify', '\uc0bc\uc131\uc804\uc790'), advertiser ID ('AR...'), or pasted Google Ads Transparency URL. Supports server-side filtering by country/EU macro, creative format, Google platform (YOUTUBE, SEARCH, SHOPPING, MAPS, PLAY), ad-copy keyword, sort order, political archive, and date window. Returns ISO-8601 UTC dates, exact format, verified legal entity name + rebrand history, ad account/adGroup clustering IDs, optional structured ad copy (adHeadline, adDescription, destinationUrl), YouTube video oEmbed metadata, and EU DSA reach, targeting, fundedBy end-payer, AI synthetic-media disclosure, and Google Ad Grants status.",
     "inputSchema": {
       "properties": {
         "adTextKeyword": {
@@ -59,11 +66,15 @@ const TOOLS = [
           "type": "string"
         },
         "includeAdText": {
-          "description": "Set true to extract structured adHeadline, adDescription, adTextLines, YouTube video IDs, and unwrapped destinationUrl from dynamic preview scripts.",
+          "description": "Set true to extract structured adHeadline, adDescription, adTextLines, YouTube video IDs, and unwrapped destinationUrl from dynamic preview scripts and HTML5 iframe banners.",
           "type": "boolean"
         },
         "includeDetails": {
           "description": "Set true to include A/B creative variations, per-country dates, EU DSA impression bounds & audience targeting, fundedBy end-payer, AI synthetic media disclosure, and Google Grants flag.",
+          "type": "boolean"
+        },
+        "includeVideoMeta": {
+          "description": "Set true to enrich YouTube video ads with public oEmbed metadata (title, channel authorName/authorUrl, watchUrl, embedUrl, thumbnailUrl, dimensions).",
           "type": "boolean"
         },
         "maxAdvertisersPerQuery": {
@@ -127,7 +138,14 @@ const TOOLS = [
     }
   },
   {
-    "description": "Batch B2B ad-spend signal checker: test up to 100 domains or brand names in parallel and return one structured row per company indicating whether it is actively running Google Ads, approximate ad count bounds (approxAdCountLow/High), verified legal entity name, primary advertiserId + advertisersObserved, country, latest ad timestamp, and ad formats observed.",
+    "annotations": {
+      "title": "Batch Screen Domains for Active Google Ads",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "description": "Batch B2B ad-spend signal checker: test up to 100 domains or brand names in parallel and return one structured row per company indicating whether it is actively running Google Ads, approximate ad count bounds (approxAdCountLow/High), CRM matchConfidence, verified legal entity name, primary advertiserId + advertisersObserved, country, latest ad timestamp, and ad formats observed.",
     "inputSchema": {
       "properties": {
         "dateRangePreset": {
@@ -207,7 +225,14 @@ const TOOLS = [
     }
   },
   {
-    "description": "Fetch full A/B variations, verified legal advertiser info, optional structured ad copy, and country-by-country EU DSA reach & targeting breakdown for a single Google Ads creative by URL or advertiserId + creativeId.",
+    "annotations": {
+      "title": "Get Single Google Ad Creative Details",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "description": "Fetch full A/B variations, verified legal advertiser info, optional structured ad copy, YouTube video oEmbed metadata, and country-by-country EU DSA reach & targeting breakdown for a single Google Ads creative by URL or advertiserId + creativeId.",
     "inputSchema": {
       "properties": {
         "advertiserId": {
@@ -223,7 +248,11 @@ const TOOLS = [
           "type": "string"
         },
         "includeAdText": {
-          "description": "Set true to extract structured adHeadline, adDescription, adTextLines, and unwrapped destinationUrl.",
+          "description": "Set true to extract structured adHeadline, adDescription, adTextLines, and unwrapped destinationUrl from dynamic preview scripts and HTML5 iframe banners.",
+          "type": "boolean"
+        },
+        "includeVideoMeta": {
+          "description": "Set true to enrich YouTube video creatives with title, channel author, watch/embed URLs, and thumbnail URL.",
           "type": "boolean"
         },
         "politicalAds": {
@@ -345,7 +374,7 @@ async function handleRequest(msg) {
       jsonrpc: "2.0",
       id,
       result: {
-        protocolVersion: params?.protocolVersion || "2024-11-05",
+        protocolVersion: params?.protocolVersion || "2025-03-26",
         capabilities: { tools: {} },
         serverInfo: { name: SERVER_NAME, version: SERVER_VERSION }
       }
@@ -378,7 +407,7 @@ async function handleRequest(msg) {
       jsonrpc: "2.0",
       id,
       result: {
-        tools: TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
+        tools: TOOLS.map(({ name, description, annotations, inputSchema }) => ({ name, description, annotations, inputSchema }))
       }
     });
   }
