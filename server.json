@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.yun87457-web/google-ads-transparency-mcp",
   "title": "Google Ads Transparency Scraper & MCP Server",
-  "description": "Real-time Google Ads Transparency MCP: Search/YouTube creatives, video meta, HTML5 clickTags, EU DSA reach & domain checks.",
+  "description": "Google Ads Transparency MCP: Search/YouTube creatives, video meta, HTML5 clickTags & EU DSA.",
   "repository": {
     "url": "https://github.com/yun87457-web/google-ads-transparency-mcp",
     "source": "github"
