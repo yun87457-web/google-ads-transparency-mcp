@@ -1,6 +1,6 @@
 ![Cover](./cover.png)
 
-# Google Ads Transparency & Creative Spy — REST API & MCP Server
+# Google Ads Transparency and Creative Spy (REST API and MCP Server)
 
 [![yun87457-web/google-ads-transparency-mcp MCP server](https://glama.ai/mcp/servers/yun87457-web/google-ads-transparency-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yun87457-web/google-ads-transparency-mcp)
 [![Google Ads Transparency MCP connector](https://glama.ai/mcp/connectors/io.github.yun87457-web/google-ads-transparency-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.yun87457-web/google-ads-transparency-mcp)
@@ -23,6 +23,11 @@ Google publishes an official public BigQuery dataset (`bigquery-public-data.goog
 - **CRM match confidence & shared-host disambiguation:** `matchConfidence` (`high` | `medium` | `low`, `0.00–1.00`) is a domain-to-entity attribution heuristic — distinct from Google's `advertiserVerified` flag (which verifies advertiser identity, not domain ownership). On multi-tenant/shared hosts (`*.zendesk.com`, `cal.com/*`, `calendly.com/*`), `v1.4.3` prefers verified brand-stem entities (e.g., `Zendesk, Inc.`, `Cal.com, Inc.`, `Cloudflare, Inc.`) over third-party tenants, attempts verified first-party disambiguation when a sample is flooded by third parties, and downgrades unresolved third-party/unverified matches to `low` (`direct_domain_shared_host_third_party` / `direct_domain_unverified_third_party`).
 - **Honest field semantics & error isolation:** `formatsObserved` (`TEXT`, `IMAGE`, `VIDEO`) is **presence-only** across the sampled window (not a Search/YouTube/Display spend share). EU DSA `impressionsMin`/`impressionsMax` are **impression reach bounds, not spend**. Upstream `HTTP 429` (`ErrRateLimited`) always returns an explicit error and is never reported as `"no ads"`.
 
+### Recent Updates (v1.5.6)
+- Synced MCP tool schemas with live Apify Standby v1.5.4 (YouTube oEmbed metadata, HTML5 clickTag landing URLs, EU DSA reach bounds).
+- Free Apify accounts include $5/month in credit when you set `APIFY_TOKEN`, which covers thousands of creative lookups or domain checks per month.
+- Run locally via `npx -y adpulse-google-ads-transparency-mcp` without cloning the repo.
+
 ## Access & Pricing Options (Self-Serve API or Managed Weekly Feed)
 
 | Option | Best For | Pricing | Link |
@@ -30,7 +35,7 @@ Google publishes an official public BigQuery dataset (`bigquery-public-data.goog
 | **Apify Store (Batch + Standby MCP)** | Pay-as-you-go scraping, n8n/Clay, Claude/Cursor MCP | **$0 start fee**, `$1.50 / 1,000 ads` (`$0.001/domain` screen), free tier included | [Run on Apify](https://apify.com/spiky_closet/google-ads-transparency-scraper) |
 | **RapidAPI Hub (REST API)** | Direct HTTP integration without Apify account | Free Basic plan + monthly REST tiers | [Open RapidAPI](https://rapidapi.com/HYunLe/api/google-ads-transparency-creative-spy) |
 | **Managed Weekly Competitor Ads Digest** | Agencies & growth teams wanting zero-setup CSV/Slack alerts | **$49 / month** (up to 15 competitor domains, weekly new creatives + copy + EU DSA changes) | [Request 1-Week Free Sample](mailto:hle62065@gmail.com?subject=AdPulse%20Weekly%20Competitor%20Ads%20Digest%20%28%2449%2Fmo%29&body=Hi%2C%0A%0APlease%20send%20a%20free%20sample%20Google%20Ads%20Transparency%20CSV%20for%20these%20competitor%20domains%3A%0A1.%20%0A2.%20%0A3.%20%0A%0ADelivery%20preference%20(CSV%20email%20%2F%20Slack%20webhook)%3A%20) |
-| **Official MCP Registry** | Version-pinned MCP installs | `io.github.yun87457-web/google-ads-transparency-mcp` | `npx -y github:yun87457-web/google-ads-transparency-mcp` |
+| **Official MCP Registry** | Version-pinned MCP installs | `io.github.yun87457-web/google-ads-transparency-mcp` | `npx -y adpulse-google-ads-transparency-mcp` |
 
 ## Verified Performance (50-Domain Batch Benchmark)
 
@@ -98,7 +103,7 @@ Explore our live **30-day (`LAST_30_DAYS (2026-10-27..2026-11-25)`)** open datas
 Run directly in Claude Desktop, Cursor, Windsurf, or Cline using Node.js 18+ (supports either `APIFY_TOKEN` or `RAPIDAPI_KEY`):
 
 ```bash
-npx -y github:yun87457-web/google-ads-transparency-mcp
+npx -y adpulse-google-ads-transparency-mcp
 ```
 
 ```json
@@ -106,7 +111,7 @@ npx -y github:yun87457-web/google-ads-transparency-mcp
   "mcpServers": {
     "google-ads-transparency": {
       "command": "npx",
-      "args": ["-y", "github:yun87457-web/google-ads-transparency-mcp"],
+      "args": ["-y", "adpulse-google-ads-transparency-mcp"],
       "env": { "RAPIDAPI_KEY": "YOUR_FREE_RAPIDAPI_KEY" }
     }
   }

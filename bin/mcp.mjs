@@ -3,7 +3,7 @@
  * AdPulse — Google Ads Transparency MCP Server (Zero-Dependency Node.js 18+ MCP stdio Server)
  *
  * Run locally via:
- *   npx -y github:yun87457-web/google-ads-transparency-mcp
+ *   npx -y adpulse-google-ads-transparency-mcp
  *
  * Authentication (choose one):
  *   - APIFY_TOKEN   (Apify Standby Streamable HTTP MCP backend — Free tier available)
@@ -12,7 +12,7 @@
 import readline from "node:readline";
 
 const SERVER_NAME = "adpulse-google-ads-transparency-mcp";
-const SERVER_VERSION = "1.5.5";
+const SERVER_VERSION = "1.5.6";
 const APIFY_MCP_URL = process.env.MCP_ENDPOINT_OVERRIDE || "https://spiky-closet--google-ads-transparency-scraper.apify.actor/mcp";
 const APIFY_URL = "https://apify.com/spiky_closet/google-ads-transparency-scraper";
 const RAPIDAPI_URL = "https://rapidapi.com/HYunLe/api/google-ads-transparency-creative-spy";
@@ -21,11 +21,11 @@ const REST_BASE_URL = process.env.REST_BASE_OVERRIDE || `https://${RAPIDAPI_HOST
 const TOOLS = [
   {
     "annotations": {
-      "title": "Search Google Ads Transparency Creatives",
-      "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
-      "openWorldHint": true
+      "openWorldHint": true,
+      "readOnlyHint": true,
+      "title": "Search Google Ads Transparency Creatives"
     },
     "description": "Search active and historical ads from the Google Ads Transparency Center in real time (<300ms). Accepts a domain ('shopify.com', 'm\u00fcller.de'), brand name ('Shopify', '\uc0bc\uc131\uc804\uc790'), advertiser ID ('AR...'), or pasted Google Ads Transparency URL. Supports server-side filtering by country/EU macro, creative format, Google platform (YOUTUBE, SEARCH, SHOPPING, MAPS, PLAY), ad-copy keyword, sort order, political archive, and date window. Returns ISO-8601 UTC dates, exact format, verified legal entity name + rebrand history, ad account/adGroup clustering IDs, optional structured ad copy (adHeadline, adDescription, destinationUrl), YouTube video oEmbed metadata, and EU DSA reach, targeting, fundedBy end-payer, AI synthetic-media disclosure, and Google Ad Grants status.",
     "inputSchema": {
@@ -131,19 +131,15 @@ const TOOLS = [
       ],
       "type": "object"
     },
-    "name": "search_google_ads",
-    "rapidapi": {
-      "method": "POST",
-      "path": "/search"
-    }
+    "name": "search_google_ads"
   },
   {
     "annotations": {
-      "title": "Batch Screen Domains for Active Google Ads",
-      "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
-      "openWorldHint": true
+      "openWorldHint": true,
+      "readOnlyHint": true,
+      "title": "Batch Screen Domains for Active Google Ads"
     },
     "description": "Batch B2B ad-spend signal checker: test up to 100 domains or brand names in parallel and return one structured row per company indicating whether it is actively running Google Ads, approximate ad count bounds (approxAdCountLow/High), CRM matchConfidence, verified legal entity name, primary advertiserId + advertisersObserved, country, latest ad timestamp, and ad formats observed.",
     "inputSchema": {
@@ -218,19 +214,15 @@ const TOOLS = [
       ],
       "type": "object"
     },
-    "name": "check_domains_running_ads",
-    "rapidapi": {
-      "method": "POST",
-      "path": "/screen"
-    }
+    "name": "check_domains_running_ads"
   },
   {
     "annotations": {
-      "title": "Get Single Google Ad Creative Details",
-      "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
-      "openWorldHint": true
+      "openWorldHint": true,
+      "readOnlyHint": true,
+      "title": "Get Single Google Ad Creative Details"
     },
     "description": "Fetch full A/B variations, verified legal advertiser info, optional structured ad copy, YouTube video oEmbed metadata, and country-by-country EU DSA reach & targeting breakdown for a single Google Ads creative by URL or advertiserId + creativeId.",
     "inputSchema": {
@@ -262,11 +254,7 @@ const TOOLS = [
       },
       "type": "object"
     },
-    "name": "get_google_ad_creative",
-    "rapidapi": {
-      "method": "POST",
-      "path": "/search"
-    }
+    "name": "get_google_ad_creative"
   }
 ];
 
@@ -493,7 +481,7 @@ async function handleRequest(msg) {
           isError: true,
           content: [{
             type: "text",
-            text: `Free trial error (${err.message}). Set APIFY_TOKEN (${APIFY_URL}) or RAPIDAPI_KEY (${RAPIDAPI_URL}) for full access.`
+            text: `Free trial error (${err.message}). Free Apify accounts include $5/month in credit when you set APIFY_TOKEN (${APIFY_URL}), or use RAPIDAPI_KEY (${RAPIDAPI_URL}).`
           }]
         }
       });

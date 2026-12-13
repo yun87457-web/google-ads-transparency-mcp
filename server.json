@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.yun87457-web/google-ads-transparency-mcp",
-  "title": "Google Ads Transparency Scraper & MCP Server",
-  "description": "Google Ads Transparency MCP: Search/YouTube creatives, video meta, HTML5 clickTags & EU DSA.",
+  "title": "Google Ads Transparency Scraper and MCP Server",
+  "description": "Query Google Ads Transparency creatives, YouTube video metadata, HTML5 clickTag URLs, and EU DSA reach.",
   "repository": {
     "url": "https://github.com/yun87457-web/google-ads-transparency-mcp",
     "source": "github"
   },
-  "version": "1.5.5",
+  "version": "1.5.6",
   "remotes": [
     {
       "type": "streamable-http",
@@ -26,14 +26,14 @@
     {
       "registryType": "npm",
       "identifier": "adpulse-google-ads-transparency-mcp",
-      "version": "1.5.5",
+      "version": "1.5.6",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "APIFY_TOKEN",
-          "description": "Optional Apify API token for full batch & MCP quota (works keyless in free trial mode)",
+          "description": "Optional Apify API token for full quota ($5/month free credit on free Apify accounts; works keyless in limited trial mode)",
           "isRequired": false,
           "isSecret": true
         }
