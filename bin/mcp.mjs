@@ -12,7 +12,7 @@
 import readline from "node:readline";
 
 const SERVER_NAME = "adpulse-google-ads-transparency-mcp";
-const SERVER_VERSION = "1.5.6";
+const SERVER_VERSION = "1.6.0";
 const APIFY_MCP_URL = process.env.MCP_ENDPOINT_OVERRIDE || "https://spiky-closet--google-ads-transparency-scraper.apify.actor/mcp";
 const APIFY_URL = "https://apify.com/spiky_closet/google-ads-transparency-scraper";
 const RAPIDAPI_URL = "https://rapidapi.com/HYunLe/api/google-ads-transparency-creative-spy";
@@ -110,6 +110,10 @@ const TOOLS = [
         "region": {
           "description": "Optional ISO-3166-1 alpha-2 country code ('US', 'GB', 'DE', 'TR', 'KR'), macro ('EU', 'EEA', 'EEA+TR'), English/Unicode country name ('Germany', 'T\u00fcrkiye'), or 'ANYWHERE'. Unlike Google's official BigQuery dataset (EEA + T\u00fcrkiye only), this RPC engine supports US and 220+ global markets.",
           "type": "string"
+        },
+        "resolveLandingUrl": {
+          "description": "Set true to follow ad click redirects (SSRF-safe, browserless) and extract finalLandingUrl, landingStatusCode, landingPageTitle, and landingPageH1.",
+          "type": "boolean"
         },
         "sortBy": {
           "description": "Optional server-side sort order (use IMPRESSIONS in EU/EEA for highest-reach creatives or LAST_ACTIVITY_DATE for newest).",
@@ -249,6 +253,10 @@ const TOOLS = [
         },
         "politicalAds": {
           "description": "Set true when looking up a creative in the Political & Election Ads archive.",
+          "type": "boolean"
+        },
+        "resolveLandingUrl": {
+          "description": "Set true to follow ad click redirects and extract finalLandingUrl, landingStatusCode, landingPageTitle, and landingPageH1.",
           "type": "boolean"
         }
       },

@@ -1,6 +1,6 @@
 {
   "name": "adpulse-google-ads-transparency-mcp",
-  "version": "1.5.6",
+  "version": "1.6.0",
   "description": "MCP server for Google Ads Transparency Center: search Google Search, YouTube, and Display creatives, video metadata, HTML5 clickTag URLs, and EU DSA reach.",
   "type": "module",
   "license": "MIT",
