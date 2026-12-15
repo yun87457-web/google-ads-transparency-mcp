@@ -79,6 +79,8 @@ curl -sG "https://google-ads-transparency-creative-spy.p.rapidapi.com/search" \
 
 ## Free n8n Workflow Template
 
+- **Official n8n.io Template (1-Click Import):** https://n8n.io/workflows/25048-monitor-competitor-google-ads-creatives-with-google-sheets-and-slack/
+
 Import the ready-to-run workflow (**Weekly Competitor Google Ads & EU DSA Creative Monitor**): [`n8n-template.json`](./n8n-template.json)
 
 1. Download [`n8n-template.json`](./n8n-template.json) and click **Import from File** in n8n.
