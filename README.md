@@ -7,6 +7,8 @@
 
 Query active Google Search, YouTube, and Display ad creatives, formats, advertiser details, and EU DSA reach/impression bounds by domain or advertiser name — without headless browsers or proxies.
 
+> **Video Walkthrough (60s):** [How to Spy on Competitors' Google Ads Automatically (Apify + n8n + Slack)](https://youtu.be/HMAotZxj84g)
+
 ### Official BigQuery Dataset vs. Live Transparency Center RPC
 Google publishes an official public BigQuery dataset (`bigquery-public-data.google_ads_transparency_center`), which is a great free option for bulk historical SQL analysis — **but its commercial ad coverage is limited to the EEA (30 countries) and Türkiye** (plus political ads):
 
