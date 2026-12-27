@@ -1,4 +1,4 @@
-# Google Ads Transparency Scraper & Real-Time MCP Server (`v1.6.4`)
+# Google Ads Transparency Scraper & Real-Time MCP Server (`v2.0.0`, npm `1.6.4`)
 
 **Extract Google Ads creatives, YouTube video metadata & thumbnails, structured ad copy, HTML5 `clickTag` landing URLs, EU DSA reach & audience targeting, 7-year political spend, `fundedBy` agency end-payers, and batch B2B domain ad-spend signals in seconds — with zero residential proxies required and native `0s` cold-start Standby `/mcp`.**
 
@@ -16,13 +16,14 @@ Running this in production and need a specific field or hit an edge case? Open a
 2. Leave `region` at `ANYWHERE` (US + 220+ markets) or pick `US`, `GB`, `DE`, `JP`, `KR`, `EU`, `EEA`, or `EEA+TR`.
 3. Click **Start** (`useApifyProxy: false` default, `256 MB` RAM, finishes in seconds).
 
-| Event (Pay-Per-Event) | Free Tier | Gold Tier | Free `$5/mo` Credit Covers |
+| Event (Pay-Per-Event) | Active Today (until Jan 5, 2027) | Target After Jan 5, 2027 | Free `$5/mo` Credit Covers Today |
 | :--- | :---: | :---: | :--- |
-| `domain-screen` (`screeningMode: true`) | `$1.00 / 1K` | **`$0.70 / 1K`** | **5,000 domains** |
-| `ad-result` (ad creative record) | `$1.50 / 1K` | **`$1.00 / 1K`** | **3,333 creatives** |
-| `ad-text` (`includeAdText: true`, only when copy found) | `$1.50 / 1K` | `$1.00 / 1K` | Only charged on non-empty copy |
-| `video-meta` (`includeVideoMeta: true`, effective Jan 5, 2027) | `$1.00 / 1K` | **`$0.70 / 1K`** | Free until Jan 5, 2027; `$0` if unavailable |
-| `creative-detail` (`includeDetails: true`) | `$2.00 / 1K` | `$1.20 / 1K` | EU DSA reach, targeting, `fundedBy` |
+| `domain-screen` (`screeningMode: true`) | `$1.00 / 1K` Free (`$0.70` Gold) | **`$0.10 / 1K` Free (`$0.07` Gold)** | **5,000 domains** |
+| `ad-result` (all-in creative row) | `$1.50 / 1K` Free (`$1.00` Gold) | **`$0.20 / 1K` Free (`$0.15` Gold)** | **3,333 creatives** |
+| `ad-text`, `video-meta`, landing page & EU DSA | **`$0` (bundled)** | **`$0` (bundled)** | Included inside `ad-result` |
+| `video-archive` (`downloadVideos: true`, Batch-only) | Direct egress | Planned `$0.002/video` Free (`$0.001` Gold) | Magic-byte verified MP4/WebM |
+
+> *Pricing lock note:* Apify locks Store pricing updates until `2027-01-05T14:21:27.213Z`. `creative-detail`, `ad-text`, `video-meta`, and landing-page enrichment are already bundled at `$0` extra inside `ad-result`.
 
 ```json
 {
@@ -55,7 +56,7 @@ With `includeVideoMeta: true` on `VIDEO` creatives, you also get flat top-level 
 
 ## Why Teams Switch to This Scraper (Named Competitor Comparison & Cloud Benchmarks)
 
-![Google Ads Transparency Scraper v1.6.4 vs scrapesage, silva95gustavo, solidcode, and s-r](https://raw.githubusercontent.com/yun87457-web/adpulse-mcp-servers/main/assets/benchmarks/google-ads-v164-comparison.png)
+![Google Ads Transparency Scraper v2.0 vs named Apify competitors](https://raw.githubusercontent.com/yun87457-web/adpulse-mcp-servers/main/assets/benchmarks/adpulse-v20-comparison.png)
 
 All pricing, RAM, Standby & MCP columns reflect live Apify Store API data (Dec 24, 2026); speed and RAM figures below were captured directly on live **Apify Cloud** runs:
 
@@ -365,7 +366,7 @@ Upstream Google preview links can change or expire over time. Set `"downloadAsse
 
 - **Start fee:** `$0` (Pay-Per-Event billing).
 - **Free tier (`$5/mo` included credit):** Extract up to **3,333 ad creatives** (`$0.0015/ad`) or **5,000 screened domains** (`$0.0010/domain`) per month at `$0` out of pocket.
-- **Volume tier discounts:** Automatic discounts apply across Apify **Bronze, Silver, Gold, Platinum, and Diamond** plans (down to `$1.00 / 1,000` results on Gold+).
+- **Volume tier discounts:** Automatic discounts apply across Apify **Bronze, Silver, Gold, Platinum, and Diamond** plans (down to `$1.00 / 1K` Gold+ today, `$0.15 / 1K` target after the `2027-01-05` lock lifts; `domain-screen` `$0.70 / 1K` Gold+ today, `$0.07 / 1K` target).
 - **Zero wasted spend:** Empty searches, filtered-out rows, and previously seen ads in `onlyNewAds: true` mode are never billed (`$0`).
 
 ---
@@ -381,7 +382,7 @@ Using this Actor in production and need an extra field, a specific filter, or hi
 Explore other fast, browserless Go data & MCP Actors built on the same low-memory architecture:
 
 - **[Google Ads Transparency Scraper & MCP](https://apify.com/spiky_closet/google-ads-transparency-scraper)** — Extract active Google Search, YouTube & Display ads, EU/EEA+TR DSA reach, and B2B ad-spend screening.
-- **[Website Tech Stack, GTM Ad Pixels & DNS SaaS Detector](https://apify.com/spiky_closet/tech-stack-ad-pixel-detector)** — Detect 180+ technologies, unpack static `gtm.js` containers for ad pixel IDs, and verify 70+ SaaS tools via DNS.
-- **[Unified 9-ATS Jobs, Salary & Hiring Intelligence](https://apify.com/spiky_closet/ats-jobs-hiring-intel)** — Scrape Ashby, Greenhouse, Lever, Workday, SmartRecruiters, BambooHR, Recruitee, Workable & Personio with salary normalization and freshness scoring.
+- **[Website Tech Stack, GTM Ad Pixels & DNS SaaS Detector](https://apify.com/spiky_closet/tech-stack-ad-pixel-detector)** — Detect 292 unique HTTP & DNS technologies (226 HTTP + 88 TXT/SPF + 10 MX rules), unpack static `gtm.js` containers for ad pixel IDs, and verify 67 unique SaaS tools via DNS TXT.
+- **[RoleSignal — Unified 17-ATS Jobs, Salary & Hiring Intelligence](https://apify.com/spiky_closet/ats-jobs-hiring-intel)** — 17 proxy-free ATS platforms plus 699,617 live jobs across 13,763 indexed portals with salary normalization, velocity deltas, and freshness scoring.
 - **[Website Contacts, SaaS Pricing & /llms.txt Extractor](https://apify.com/spiky_closet/website-contacts-pricing-intel)** — Extract role-classified business emails, 12+ socials, live `/pricing` tiers, DNS MX/SPF, and `/llms.txt` briefs.
 - **[SEC EDGAR Startup Funding (Form D), Insider Buys (Form 4) & 8-K](https://apify.com/spiky_closet/sec-funding-insider-mcp)** — Query official SEC filings with SPV filtering, VWAP insider cluster buys, and `EX-99.1` press releases.
