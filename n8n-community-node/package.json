@@ -1,28 +1,42 @@
 {
   "name": "n8n-nodes-adpulse-google-ads",
-  "version": "1.1.0",
-  "description": "n8n community node & workflow bundle for AdPulse v1.5 — Google Ads Transparency creatives, YouTube video meta, HTML5 clickTags & domain screening",
+  "version": "2.0.0",
+  "description": "n8n community node for Google Ads Transparency creatives, ad copy, landing URLs, YouTube metadata, EU DSA reach, and domain screening via RapidAPI",
   "keywords": [
     "n8n-community-node-package",
     "n8n",
-    "mcp",
-    "model-context-protocol",
     "google-ads",
-    "ads-transparency"
+    "ads-transparency",
+    "eu-dsa",
+    "competitor-ads",
+    "adpulse"
   ],
   "license": "MIT",
+  "author": {
+    "name": "AdPulse Labs",
+    "email": "hle62065@gmail.com"
+  },
   "homepage": "https://github.com/yun87457-web/google-ads-transparency-mcp",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yun87457-web/google-ads-transparency-mcp.git"
+    "url": "git+https://github.com/yun87457-web/google-ads-transparency-mcp.git",
+    "directory": "n8n-community-node"
   },
   "files": [
     "dist",
     "README.md",
     "LICENSE"
   ],
+  "scripts": {
+    "build": "n8n-node build && node -e \"const fs=require('fs'),p=require('path');for(const d of fs.readdirSync('nodes')){const f=p.join('nodes',d,d+'.node.json');if(fs.existsSync(f))fs.copyFileSync(f,p.join('dist',f));}\"",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "scan": "scan-community-package ."
+  },
   "n8n": {
     "n8nNodesApiVersion": 1,
+    "strict": true,
     "credentials": [
       "dist/credentials/AdPulseApi.credentials.js"
     ],
@@ -30,7 +44,15 @@
       "dist/nodes/AdPulse/AdPulse.node.js"
     ]
   },
+  "dependencies": {},
   "peerDependencies": {
-    "n8n-workflow": ">=1.0.0"
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.7.4",
+    "@n8n/scan-community-package": "^1.9.0",
+    "eslint": "^9.29.0",
+    "n8n-workflow": "^3.7.3",
+    "typescript": "^5.9.2"
   }
 }

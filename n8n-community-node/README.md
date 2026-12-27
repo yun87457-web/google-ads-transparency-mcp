@@ -1,25 +1,19 @@
 # n8n-nodes-adpulse-google-ads
 
-Official n8n community node for **AdPulse** — Google Ads Transparency Center & EU DSA Creative Intelligence API.
-
-## Installation
-
-In n8n, open **Settings → Community Nodes → Install** and enter:
-
-```
-n8n-nodes-adpulse-google-ads
-```
-
-## Credentials
-
-1. Subscribe to the free Basic plan on RapidAPI (`google-ads-transparency-creative-spy`).
-2. In n8n, create an **AdPulse RapidAPI** credential and paste your `x-rapidapi-key`.
+n8n community node for searching active Google Ads Transparency creatives, ad copy, landing URLs, YouTube video metadata, and EU DSA impression reach.
 
 ## Operations
 
-- **Screen Domains (`POST /screen`)**: Batch check which competitor domains currently run active Google Ads.
-- **Search Creatives (`GET /search`)**: Pull active creatives, ad formats, and last-shown timestamps.
+Search Creatives pulls active Search, Display, and YouTube ads with optional headline and description extraction, HTML5 clickTag unwrapping, YouTube metadata, and EU DSA targeting bounds. Screen Domains checks up to 10 competitor domains in one call to flag active advertisers. Suggest Advertisers autocompletes verified advertiser names and domains.
 
-## Links
+## Setup
 
-- GitHub & Ready-to-Import n8n Template: https://github.com/yun87457-web/google-ads-transparency-mcp
+Install `n8n-nodes-adpulse-google-ads` from Settings and then Community Nodes in n8n. Get a free RapidAPI key on [Google Ads Transparency AdPulse on RapidAPI](https://rapidapi.com/HYunLe/api/google-ads-transparency-creative-spy). Add your key in the credential panel and save to run a live autocomplete check.
+
+## AI Agent Support
+
+`usableAsTool` is enabled so n8n AI Agent nodes can screen domains and inspect competitor creatives natively.
+
+## License
+
+MIT

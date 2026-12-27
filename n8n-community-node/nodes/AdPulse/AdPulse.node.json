@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-adpulse-google-ads.adPulse",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Sales"],
+	"resources": {
+		"primaryDocumentation": [
+			{
+				"url": "https://rapidapi.com/HYunLe/api/google-ads-transparency-creative-spy"
+			}
+		],
+		"credentialDocumentation": [
+			{
+				"url": "https://rapidapi.com/HYunLe/api/google-ads-transparency-creative-spy"
+			}
+		]
+	}
+}
