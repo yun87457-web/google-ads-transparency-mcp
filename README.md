@@ -1,5 +1,7 @@
 # Google Ads Transparency Scraper & Real-Time MCP Server (`v2.0.0`, npm `1.6.4`)
 
+[![yun87457-web/google-ads-transparency-mcp MCP server](https://glama.ai/mcp/servers/yun87457-web/google-ads-transparency-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yun87457-web/google-ads-transparency-mcp)
+
 **Extract Google Ads creatives, YouTube video metadata & thumbnails, structured ad copy, HTML5 `clickTag` landing URLs, EU DSA reach & audience targeting, 7-year political spend, `fundedBy` agency end-payers, and batch B2B domain ad-spend signals in seconds — with zero residential proxies required and native `0s` cold-start Standby `/mcp`.**
 
 Built from the ground up as a **`16 MB` static Go binary** (`CGO_ENABLED=0`, `128–256 MB` RAM) that talks directly to Google Ads Transparency Center (`adstransparency.google.com`) RPC endpoints. No Chromium startup, no bloated browser containers, and `$0` actor start fee.
