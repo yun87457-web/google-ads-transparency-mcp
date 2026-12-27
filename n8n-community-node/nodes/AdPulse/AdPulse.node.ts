@@ -71,12 +71,6 @@ export class AdPulse implements INodeType {
 						action: 'Search active google ads creatives',
 						description: 'Fetch active ad creatives, copy, landing URLs, and EU DSA reach',
 					},
-					{
-						name: 'Suggest Advertisers',
-						value: 'suggest',
-						action: 'Autocomplete advertisers and domains',
-						description: 'Look up verified advertiser names and domains in Google Ads Transparency',
-					},
 				],
 				default: 'search',
 			},
@@ -103,19 +97,6 @@ export class AdPulse implements INodeType {
 				displayOptions: {
 					show: {
 						operation: ['search'],
-					},
-				},
-			},
-			{
-				displayName: 'Prefix',
-				name: 'prefix',
-				type: 'string',
-				default: 'shopify',
-				required: true,
-				description: 'Partial advertiser name or domain prefix to autocomplete',
-				displayOptions: {
-					show: {
-						operation: ['suggest'],
 					},
 				},
 			},
@@ -286,42 +267,6 @@ export class AdPulse implements INodeType {
 					},
 				],
 			},
-			{
-				displayName: 'Additional Fields',
-				name: 'suggestOptions',
-				type: 'collection',
-				placeholder: 'Add Field',
-				default: {},
-				displayOptions: {
-					show: {
-						operation: ['suggest'],
-					},
-				},
-				options: [
-					{
-						displayName: 'Max Results',
-						name: 'maxResults',
-						type: 'number',
-						default: 10,
-						typeOptions: { minValue: 1, maxValue: 100 },
-						description: 'Maximum number of suggestions to return',
-					},
-					{
-						displayName: 'Political Ads Only',
-						name: 'politicalAds',
-						type: 'boolean',
-						default: false,
-						description: 'Whether to query political ads instead of commercial ads',
-					},
-					{
-						displayName: 'Region',
-						name: 'region',
-						type: 'string',
-						default: 'ANYWHERE',
-						description: 'ISO country code (US, DE, GB), macro (EU, EEA), or ANYWHERE',
-					},
-				],
-			},
 		],
 	};
 
@@ -365,18 +310,6 @@ export class AdPulse implements INodeType {
 						body.format = String(opts.format ?? 'ALL');
 						body.dateRangePreset = String(opts.dateRangePreset ?? 'LAST_30_DAYS');
 						body.politicalAds = opts.politicalAds ?? false;
-						break;
-					}
-					case 'suggest': {
-						path = '/suggest';
-						const opts = this.getNodeParameter('suggestOptions', i, {}) as IDataObject;
-						const prefix = (this.getNodeParameter('prefix', i) as string).trim();
-						body.prefix = prefix;
-						body.query = prefix;
-						const region = typeof opts.region === 'string' ? opts.region.trim() : '';
-						if (region.length > 0 && region.toUpperCase() !== 'ANYWHERE') body.region = region;
-						body.politicalAds = opts.politicalAds ?? false;
-						body.maxResults = Number(opts.maxResults ?? 10);
 						break;
 					}
 					default:

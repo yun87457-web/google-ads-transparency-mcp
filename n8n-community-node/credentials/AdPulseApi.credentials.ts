@@ -43,7 +43,7 @@ export class AdPulseApi implements ICredentialType {
 	test: ICredentialTestRequest = {
 		request: {
 			baseURL: `https://${RAPIDAPI_HOST}`,
-			url: '/suggest',
+			url: '/search',
 			method: 'GET',
 			qs: {
 				query: 'shopify',

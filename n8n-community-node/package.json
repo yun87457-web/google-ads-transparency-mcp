@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-adpulse-google-ads",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "n8n community node for Google Ads Transparency creatives, ad copy, landing URLs, YouTube metadata, EU DSA reach, and domain screening via RapidAPI",
   "keywords": [
     "n8n-community-node-package",
