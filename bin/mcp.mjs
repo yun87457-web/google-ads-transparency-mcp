@@ -161,7 +161,7 @@ const TOOLS = [
               "transparencyUrl": { "type": "string" },
               "format": { "type": "string" },
               "domain": { "type": "string" },
-              "destinationUrl": { "type": "string" },
+              "destinationUrl": { "type": ["string", "null"] },
               "destinationUrlSource": { "type": "string" },
               "firstShownAt": { "type": "string" },
               "lastShownAt": { "type": "string" },
@@ -342,7 +342,7 @@ const TOOLS = [
               "advertisersObserved": { "type": "array", "items": { "type": "object" } },
               "domain": { "type": "string" },
               "latestAdShownAt": { "type": "string" },
-              "formatsObserved": { "type": "array", "items": { "type": "string" } },
+              "formatsObserved": { "type": ["array", "null"], "items": { "type": "string" } },
               "transparencyUrl": { "type": "string" }
             }
           }
@@ -414,7 +414,7 @@ const TOOLS = [
             "transparencyUrl": { "type": "string" },
             "format": { "type": "string" },
             "domain": { "type": "string" },
-            "destinationUrl": { "type": "string" },
+            "destinationUrl": { "type": ["string", "null"] },
             "destinationUrlSource": { "type": "string" },
             "firstShownAt": { "type": "string" },
             "lastShownAt": { "type": "string" },
