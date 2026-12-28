@@ -27,7 +27,7 @@ const TOOLS = [
       "readOnlyHint": true,
       "title": "Search Google Ads Transparency Creatives"
     },
-    "description": "Search active and historical ads from the Google Ads Transparency Center in real time (<300ms). Accepts a domain ('shopify.com', 'm\u00fcller.de'), brand name ('Shopify', '\uc0bc\uc131\uc804\uc790'), advertiser ID ('AR...'), or pasted Google Ads Transparency URL. Supports server-side filtering by country/EU macro, creative format, Google platform (YOUTUBE, SEARCH, SHOPPING, MAPS, PLAY), ad-copy keyword, sort order, political archive, and date window. Returns ISO-8601 UTC dates, exact format, verified legal entity name + rebrand history, ad account/adGroup clustering IDs, optional structured ad copy (adHeadline, adDescription, destinationUrl), YouTube video oEmbed metadata, and EU DSA reach, targeting, fundedBy end-payer, AI synthetic-media disclosure, and Google Ad Grants status.",
+    "description": "Search active and historical ads from the Google Ads Transparency Center in real time (<300ms). Accepts a domain ('shopify.com', 'müller.de'), brand name ('Shopify', '삼성전자'), advertiser ID ('AR...'), or pasted Google Ads Transparency URL. Supports server-side filtering by country/EU macro, creative format, Google platform (YOUTUBE, SEARCH, SHOPPING, MAPS, PLAY), ad-copy keyword, sort order, political archive, and date window. Returns ISO-8601 UTC dates, exact format, verified legal entity name, ad account/adGroup clustering IDs, optional structured ad copy (adHeadline, adDescription, destinationUrl), YouTube video oEmbed metadata, and EU DSA reach, targeting, fundedBy end-payer, AI synthetic-media disclosure, and Google Ad Grants status. Defaults: format='ALL', maxResults=20 (range 1-200), maxAdvertisersPerQuery=5 (range 1-20). Routing: Use search_google_ads when you need creative records, ad copy, video metadata, or EU DSA disclosures. Use check_domains_running_ads instead when screening up to 100 domains for active ad-spend signals (1 row per domain). Use get_google_ad_creative instead when fetching full A/B variations for a single known creative URL or AR.../CR... pair. Auth & cost: Authenticate via APIFY_TOKEN ($0 start fee, $5/mo free credit, Pay-Per-Event ad-result billing with $0 on empty results), RAPIDAPI_KEY, or omit both for the rate-limited zero-key free trial. Errors: Returns isError=true with a message on invalid IDs, upstream HTTP errors, or request timeouts (45s).",
     "inputSchema": {
       "properties": {
         "adTextKeyword": {
@@ -135,7 +135,86 @@ const TOOLS = [
       ],
       "type": "object"
     },
-    "name": "search_google_ads"
+    "name": "search_google_ads",
+    "outputSchema": {
+      "type": "object",
+      "required": ["count", "ads"],
+      "properties": {
+        "query": { "type": "string", "description": "Original query submitted." },
+        "count": { "type": "integer", "description": "Number of ad creatives returned in ads." },
+        "ads": {
+          "type": "array",
+          "description": "Matching Google Ads Transparency creative records.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "advertiserId": { "type": "string" },
+              "advertiserName": { "type": "string" },
+              "advertiserLegalName": { "type": "string" },
+              "advertiserCountry": { "type": "string" },
+              "advertiserVerified": { "type": "boolean" },
+              "creativeId": { "type": "string" },
+              "transparencyUrl": { "type": "string" },
+              "format": { "type": "string" },
+              "domain": { "type": "string" },
+              "destinationUrl": { "type": "string" },
+              "destinationUrlSource": { "type": "string" },
+              "firstShownAt": { "type": "string" },
+              "lastShownAt": { "type": "string" },
+              "activeDays": { "type": "integer" },
+              "previewType": { "type": "string" },
+              "imageUrl": { "type": "string" },
+              "width": { "type": "integer" },
+              "height": { "type": "integer" },
+              "matchedQuery": { "type": "string" },
+              "fundedBy": { "type": "string" },
+              "variationCount": { "type": "integer" },
+              "variations": { "type": "array", "items": { "type": "object" } },
+              "regionStats": { "type": "array", "items": { "type": "object" } },
+              "adCategory": { "type": "string" },
+              "previewScriptUrl": { "type": "string" },
+              "googleCustomerId": { "type": "string" },
+              "googleCreativeId": { "type": "string" },
+              "adGroupId": { "type": "string" },
+              "versionId": { "type": "string" },
+              "audienceSelection": { "type": "object" },
+              "adTextKind": { "type": "string" },
+              "adHeadline": { "type": "string" },
+              "adDescription": { "type": "string" },
+              "adDisplayUrl": { "type": "string" },
+              "adBusinessName": { "type": "string" },
+              "adTextLines": { "type": "array", "items": { "type": "string" } },
+              "adText": { "type": "object" },
+              "impressionsMin": { "type": "integer" },
+              "impressionsMax": { "type": "integer" },
+              "platforms": { "type": "array", "items": { "type": "string" } },
+              "platformImpressions": { "type": "array", "items": { "type": "object" } },
+              "youtubeVideoIds": { "type": "array", "items": { "type": "string" } },
+              "youtubeVideos": { "type": "array", "items": { "type": "object" } },
+              "youtubeVideoTitle": { "type": "string" },
+              "youtubeVideoChannel": { "type": "string" },
+              "youtubeWatchUrl": { "type": "string" },
+              "youtubeThumbnailUrl": { "type": "string" },
+              "adHeadlineDynamic": { "type": "boolean" },
+              "finalLandingUrl": { "type": "string" },
+              "clickTags": { "type": "array", "items": { "type": "string" } },
+              "landingStatusCode": { "type": "integer" },
+              "landingPageTitle": { "type": "string" },
+              "landingPageH1": { "type": "string" },
+              "landingTitle": { "type": "string" },
+              "landingH1": { "type": "string" },
+              "landingMetaDescription": { "type": "string" },
+              "landingPrimaryCta": { "type": "string" },
+              "noAdsFound": { "type": "boolean" },
+              "sourceQuery": { "type": "string" }
+            }
+          }
+        },
+        "filterWarnings": { "type": "array", "items": { "type": "string" } },
+        "skippedMissingMetricCount": { "type": "integer" },
+        "noAdsMarkerCount": { "type": "integer" }
+      }
+    }
   },
   {
     "annotations": {
@@ -145,7 +224,7 @@ const TOOLS = [
       "readOnlyHint": true,
       "title": "Batch Screen Domains for Active Google Ads"
     },
-    "description": "Batch B2B ad-spend signal checker: test up to 100 domains or brand names in parallel and return one structured row per company indicating whether it is actively running Google Ads, approximate ad count bounds (approxAdCountLow/High), CRM matchConfidence, verified legal entity name, primary advertiserId + advertisersObserved, country, latest ad timestamp, and ad formats observed.",
+    "description": "Batch B2B ad-spend signal checker: test up to 100 domains or brand names in parallel and return one structured row per company indicating whether it is actively running Google Ads, approximate ad count bounds (approxAdCountLow/High), CRM matchConfidence, verified legal entity name, primary advertiserId + advertisersObserved, country, latest ad timestamp, and ad formats observed. Defaults: optional filters omitted screen all formats, platforms, and dates. Routing: Use check_domains_running_ads when you want 1 deterministic yes/no ad-spend summary row per company across up to 100 domains. Use search_google_ads instead when you need individual creative rows, ad copy, or EU DSA disclosures. Use get_google_ad_creative instead when inspecting a single creative URL or AR.../CR... ID pair. Auth & cost: Authenticate via APIFY_TOKEN ($0 start fee, $5/mo free credit, Pay-Per-Event domain-screen billing), RAPIDAPI_KEY, or omit both for the rate-limited zero-key free trial. Errors: Returns isError=true with a message on upstream HTTP errors or request timeouts (45s).",
     "inputSchema": {
       "properties": {
         "dateRangePreset": {
@@ -218,7 +297,50 @@ const TOOLS = [
       ],
       "type": "object"
     },
-    "name": "check_domains_running_ads"
+    "name": "check_domains_running_ads",
+    "outputSchema": {
+      "type": "object",
+      "required": ["count", "results"],
+      "properties": {
+        "count": { "type": "integer", "description": "Number of screened domain rows in results (1 row per input domain)." },
+        "results": {
+          "type": "array",
+          "description": "Deterministic per-domain active ad-spend screening rows.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "input": { "type": "string" },
+              "normalizedTarget": { "type": "string" },
+              "targetType": { "type": "string" },
+              "matchedVia": { "type": "string" },
+              "matchConfidence": { "type": "string" },
+              "matchConfidenceScore": { "type": "number" },
+              "matchReason": { "type": "string" },
+              "primaryAdvertiserShare": { "type": "number" },
+              "hasActiveAds": { "type": "boolean" },
+              "activityStatus": { "type": "string" },
+              "dateWindowApplied": { "type": "string" },
+              "countScope": { "type": "string" },
+              "daysSinceLastShown": { "type": "integer" },
+              "sampleAdCount": { "type": "integer" },
+              "hasMoreAds": { "type": "boolean" },
+              "approxAdCountLow": { "type": "integer" },
+              "approxAdCountHigh": { "type": "integer" },
+              "advertiserId": { "type": "string" },
+              "advertiserName": { "type": "string" },
+              "advertiserLegalName": { "type": "string" },
+              "advertiserCountry": { "type": "string" },
+              "advertiserVerified": { "type": "boolean" },
+              "advertisersObserved": { "type": "array", "items": { "type": "object" } },
+              "domain": { "type": "string" },
+              "latestAdShownAt": { "type": "string" },
+              "formatsObserved": { "type": "array", "items": { "type": "string" } },
+              "transparencyUrl": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
   },
   {
     "annotations": {
@@ -228,7 +350,7 @@ const TOOLS = [
       "readOnlyHint": true,
       "title": "Get Single Google Ad Creative Details"
     },
-    "description": "Fetch full A/B variations, verified legal advertiser info, optional structured ad copy, YouTube video oEmbed metadata, and country-by-country EU DSA reach & targeting breakdown for a single Google Ads creative by URL or advertiserId + creativeId.",
+    "description": "Fetch full A/B variations, verified legal advertiser info, optional structured ad copy, YouTube video oEmbed metadata, and country-by-country EU DSA reach & targeting breakdown for a single Google Ads creative by creativeUrl or advertiserId + creativeId. Defaults: includeDetails is always enabled; includeAdText, includeVideoMeta, politicalAds, and resolveLandingUrl default to false. Routing: Use get_google_ad_creative when you already have a creativeUrl or AR.../CR... ID pair. Use search_google_ads instead when searching by domain, brand, or advertiser ID. Use check_domains_running_ads instead when batch-screening domains for active Google Ads. Auth & cost: Authenticate via APIFY_TOKEN ($0 start fee, $5/mo free credit, Pay-Per-Event ad-result billing; $0 if creative does not exist), RAPIDAPI_KEY, or omit both for the rate-limited zero-key free trial. Errors: Returns isError=true if neither creativeUrl nor both advertiserId and creativeId are provided, if IDs are malformed, if the creative is not found, or on upstream HTTP/timeout errors.",
     "inputSchema": {
       "properties": {
         "advertiserId": {
@@ -262,7 +384,67 @@ const TOOLS = [
       },
       "type": "object"
     },
-    "name": "get_google_ad_creative"
+    "name": "get_google_ad_creative",
+    "outputSchema": {
+      "type": "object",
+      "required": ["creative"],
+      "properties": {
+        "creative": {
+          "type": "object",
+          "description": "Detailed Google Ads Transparency creative record with variations and disclosures.",
+          "properties": {
+            "advertiserId": { "type": "string" },
+            "advertiserName": { "type": "string" },
+            "advertiserLegalName": { "type": "string" },
+            "advertiserCountry": { "type": "string" },
+            "advertiserVerified": { "type": "boolean" },
+            "creativeId": { "type": "string" },
+            "transparencyUrl": { "type": "string" },
+            "format": { "type": "string" },
+            "domain": { "type": "string" },
+            "destinationUrl": { "type": "string" },
+            "destinationUrlSource": { "type": "string" },
+            "firstShownAt": { "type": "string" },
+            "lastShownAt": { "type": "string" },
+            "activeDays": { "type": "integer" },
+            "previewType": { "type": "string" },
+            "imageUrl": { "type": "string" },
+            "width": { "type": "integer" },
+            "height": { "type": "integer" },
+            "fundedBy": { "type": "string" },
+            "variationCount": { "type": "integer" },
+            "variations": { "type": "array", "items": { "type": "object" } },
+            "regionStats": { "type": "array", "items": { "type": "object" } },
+            "audienceSelection": { "type": "object" },
+            "adTextKind": { "type": "string" },
+            "adHeadline": { "type": "string" },
+            "adDescription": { "type": "string" },
+            "adDisplayUrl": { "type": "string" },
+            "adBusinessName": { "type": "string" },
+            "adTextLines": { "type": "array", "items": { "type": "string" } },
+            "impressionsMin": { "type": "integer" },
+            "impressionsMax": { "type": "integer" },
+            "platforms": { "type": "array", "items": { "type": "string" } },
+            "platformImpressions": { "type": "array", "items": { "type": "object" } },
+            "youtubeVideoIds": { "type": "array", "items": { "type": "string" } },
+            "youtubeVideos": { "type": "array", "items": { "type": "object" } },
+            "youtubeVideoTitle": { "type": "string" },
+            "youtubeVideoChannel": { "type": "string" },
+            "youtubeWatchUrl": { "type": "string" },
+            "youtubeThumbnailUrl": { "type": "string" },
+            "finalLandingUrl": { "type": "string" },
+            "clickTags": { "type": "array", "items": { "type": "string" } },
+            "landingStatusCode": { "type": "integer" },
+            "landingPageTitle": { "type": "string" },
+            "landingPageH1": { "type": "string" },
+            "landingTitle": { "type": "string" },
+            "landingH1": { "type": "string" },
+            "landingMetaDescription": { "type": "string" },
+            "landingPrimaryCta": { "type": "string" }
+          }
+        }
+      }
+    }
   }
 ];
 
@@ -370,7 +552,7 @@ async function handleRequest(msg) {
       jsonrpc: "2.0",
       id,
       result: {
-        protocolVersion: params?.protocolVersion || "2025-03-26",
+        protocolVersion: params?.protocolVersion || "2025-06-18",
         capabilities: { tools: {} },
         serverInfo: { name: SERVER_NAME, version: SERVER_VERSION }
       }
@@ -388,22 +570,11 @@ async function handleRequest(msg) {
 
   if (method === "tools/list") {
     if (!hasId) return;
-    const apifyToken = process.env.APIFY_TOKEN;
-    if (apifyToken) {
-      try {
-        const remote = await proxyApifyMcp({ jsonrpc: "2.0", id, method: "tools/list", params: params || {} }, apifyToken);
-        if (remote?.result?.tools) {
-          return writeMsg({ jsonrpc: "2.0", id, result: remote.result });
-        }
-      } catch (err) {
-        process.stderr.write(`[mcp] fallback to local schema: ${err.message}\n`);
-      }
-    }
     return writeMsg({
       jsonrpc: "2.0",
       id,
       result: {
-        tools: TOOLS.map(({ name, description, annotations, inputSchema }) => ({ name, description, annotations, inputSchema }))
+        tools: TOOLS.map(({ name, description, annotations, inputSchema, outputSchema }) => ({ name, description, annotations, inputSchema, outputSchema }))
       }
     });
   }
