@@ -9,10 +9,11 @@
  *   - APIFY_TOKEN   (Apify Standby Streamable HTTP MCP backend — Free tier available)
  *   - RAPIDAPI_KEY  (RapidAPI REST backend — Free Basic plan available)
  */
+import { readFileSync } from "node:fs";
 import readline from "node:readline";
 
 const SERVER_NAME = "adpulse-google-ads-transparency-mcp";
-const SERVER_VERSION = "1.6.0";
+const SERVER_VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 const APIFY_MCP_URL = process.env.MCP_ENDPOINT_OVERRIDE || "https://spiky-closet--google-ads-transparency-scraper.apify.actor/mcp";
 const APIFY_URL = "https://apify.com/spiky_closet/google-ads-transparency-scraper";
 const RAPIDAPI_URL = "https://rapidapi.com/HYunLe/api/google-ads-transparency-creative-spy";

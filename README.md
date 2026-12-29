@@ -1,6 +1,25 @@
-# Google Ads Transparency Scraper & Real-Time MCP Server (`v2.0.0`, npm `1.6.4`)
+# Google Ads Transparency Scraper & Real-Time MCP Server (`v2.0.0`, npm `1.6.5`)
 
 [![yun87457-web/google-ads-transparency-mcp MCP server](https://glama.ai/mcp/servers/yun87457-web/google-ads-transparency-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yun87457-web/google-ads-transparency-mcp)
+
+
+## Quick Start (npm stdio MCP)
+
+```json
+{
+  "mcpServers": {
+    "google-ads-transparency": {
+      "command": "npx",
+      "args": ["-y", "adpulse-google-ads-transparency-mcp"],
+      "env": {
+        "APIFY_TOKEN": "<YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+Or connect via Streamable HTTP at `https://spiky-closet--google-ads-transparency-scraper.apify.actor/mcp` with `Authorization: Bearer <YOUR_APIFY_TOKEN>`. Omit `APIFY_TOKEN` for the rate-limited trial.
 
 **Extract Google Ads creatives, YouTube video metadata & thumbnails, structured ad copy, HTML5 `clickTag` landing URLs, EU DSA reach & audience targeting, 7-year political spend, `fundedBy` agency end-payers, and batch B2B domain ad-spend signals in seconds — with zero residential proxies required and native `0s` cold-start Standby `/mcp`.**
 
